@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReserveSeat | Seat Booking</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 8%;
+        }
+        header h1 { margin: 0; }
+        .container {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 9px 0;
+            border-radius: 7px;
+            border: 1px solid #cbd5e1;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #1d4ed8; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+        th { background: #eff6ff; }
+        .message { color: #15803d; font-weight: bold; }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>ReserveSeat</h1>
+    <p>Easy and Simple Seat Booking</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Book Your Seat</h2>
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+        <form action="/book" method="POST">
+            <input type="text" name="name" placeholder="Customer Name" required>
+            <input type="number" name="seat" placeholder="Seat Number (1-10)" min="1" max="10" required>
+            <button type="submit">Book Seat</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Booking History</h2>
+        <table>
+            <tr>
+                <th>Booking ID</th>
+                <th>Customer</th>
+                <th>Seat</th>
+            </tr>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.booking_id }}</td>
+                <td>{{ booking.customer_name }}</td>
+                <td>{{ booking.seat_number }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3">No bookings yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Cancel Booking</h2>
+        <form action="/cancel" method="POST">
+            <input type="number" name="booking_id" placeholder="Enter Booking ID" required>
+            <button type="submit">Cancel Booking</button>
+        </form>
+    </div>
+</div>
+
+<footer>© 2026 ReserveSeat. All Rights Reserved.</footer>
+</body>
+</html>
+
